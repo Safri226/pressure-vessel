@@ -3,145 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>FRP Vessel | Complete Suite – All Features</title>
+  <title>FRP Vessel | Selective Multi-Zone Suite (Metric Only)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2=family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Inter', sans-serif; }
     body { background: linear-gradient(135deg, #0b1120 0%, #1a2538 100%); }
     input[type="range"] { -webkit-appearance: none; background: #334155; height: 4px; border-radius: 5px; }
     input[type="range"]:focus { outline: none; }
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; cursor: pointer; border: 2px solid white; }
-    .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.4); }
     .input-number-style { background-color: #1e293b; border: 1px solid #334155; transition: all 0.2s; }
     .input-number-style:focus { border-color: #3b82f6; outline: none; }
-    .override-toggle { accent-color: #3b82f6; width: 18px; height: 18px; }
+    .override-toggle { accent-color: #3b82f6; width: 18px; height: 18px; cursor: pointer; }
     .layer-table { border-collapse: collapse; width: 100%; }
     .layer-table th, .layer-table td { padding: 8px 6px; border-bottom: 1px solid #334155; text-align: left; font-size: 0.75rem; }
     .add-layer-btn { background: #1e293b; border: 1px solid #3b82f6; }
-    .unit-toggle { background: #1e293b; border-radius: 2rem; padding: 2px; }
-    .unit-option { cursor: pointer; padding: 4px 12px; border-radius: 2rem; transition: 0.2s; }
-    .unit-active { background: #3b82f6; color: white; }
+    .badge-pass { background-color: #064e3b; color: #34d399; border: 1px solid #059669; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-family: monospace; }
+    .badge-fail { background-color: #7f1d1d; color: #f87171; border: 1px solid #dc2626; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-family: monospace; }
+    .badge-disabled { background-color: #334155; color: #94a3b8; border: 1px solid #475569; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
   </style>
 </head>
 <body class="text-slate-200 antialiased">
   <div class="max-w-7xl mx-auto px-4 py-6 md:py-8">
-    <!-- Header -->
     <div class="mb-8 flex flex-wrap justify-between items-center border-b border-slate-700 pb-5">
       <div>
         <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-          <i class="fas fa-industry mr-2 text-cyan-400"></i>FRP Vessel · Complete Engineering Suite
+          <i class="fas fa-industry mr-2 text-cyan-400"></i>FRP Vessel · Selective Engineering Suite
         </h1>
-        <p class="text-slate-400 mt-1 text-sm">All modules: Laminate | Seismic+Wind | Stiffeners | Bolts | NDT | Thermal | Lugs | Fatigue | Liner | Fire | Manway</p>
+        <p class="text-slate-400 mt-1 text-sm">Select active execution parameters below with immediate diagnostic evaluation passes</p>
       </div>
-      <div class="flex gap-3 items-center">
-        <div class="unit-toggle flex text-xs" id="unitToggle">
-          <span class="unit-option unit-active" data-unit="metric">Metric (m, MPa)</span>
-          <span class="unit-option" data-unit="imperial">Imperial (ft, psi)</span>
-        </div>
-        <span class="bg-slate-800/60 px-4 py-2 rounded-full text-xs font-mono border border-slate-600"><i class="fas fa-crown mr-1"></i> Full Integration</span>
+      <div>
+        <span class="bg-slate-800/60 px-4 py-2 rounded-full text-xs font-mono border border-slate-600"><i class="fas fa-layer-group mr-1"></i> Multi-Zone Shells (SI Only)</span>
       </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <!-- LEFT PANEL: Inputs -->
       <div class="space-y-6">
-        <!-- Geometry & Code -->
+        
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl border-2 border-cyan-500/40 overflow-hidden">
+          <div class="bg-cyan-950/60 px-5 py-4 border-b border-slate-700 flex justify-between items-center">
+            <span class="font-bold text-cyan-400"><i class="fas fa-check-square mr-2"></i>Active Calculation Scope</span>
+            <span class="text-xs text-slate-400 font-mono">Toggle to bypass modules</span>
+          </div>
+          <div class="p-5 grid grid-cols-2 gap-3 text-xs md:text-sm">
+            <label class="flex items-center space-x-3 bg-slate-800/40 p-2.5 rounded-xl border border-slate-700/60 cursor-pointer hover:bg-slate-800/80">
+              <input type="checkbox" id="calcStiffener" checked class="override-toggle"> <span>Vacuum Stiffeners</span>
+            </label>
+            <label class="flex items-center space-x-3 bg-slate-800/40 p-2.5 rounded-xl border border-slate-700/60 cursor-pointer hover:bg-slate-800/80">
+              <input type="checkbox" id="calcBolts" checked class="override-toggle"> <span>Foundation Anchor Bolts</span>
+            </label>
+            <label class="flex items-center space-x-3 bg-slate-800/40 p-2.5 rounded-xl border border-slate-700/60 cursor-pointer hover:bg-slate-800/80">
+              <input type="checkbox" id="calcThermal" checked class="override-toggle"> <span>Thermal Stress Variance</span>
+            </label>
+            <label class="flex items-center space-x-3 bg-slate-800/40 p-2.5 rounded-xl border border-slate-700/60 cursor-pointer hover:bg-slate-800/80">
+              <input type="checkbox" id="calcLug" checked class="override-toggle"> <span>Lifting Lug Load limits</span>
+            </label>
+            <label class="flex items-center space-x-3 bg-slate-800/40 p-2.5 rounded-xl border border-slate-700/60 cursor-pointer hover:bg-slate-800/80">
+              <input type="checkbox" id="calcFatigue" checked class="override-toggle"> <span>Cyclic Fatigue Integrity</span>
+            </label>
+            <label class="flex items-center space-x-3 bg-slate-800/40 p-2.5 rounded-xl border border-slate-700/60 cursor-pointer hover:bg-slate-800/80">
+              <input type="checkbox" id="calcManway" checked class="override-toggle"> <span>Manway Cutout Reinforcement</span>
+            </label>
+          </div>
+        </div>
+
         <div class="bg-slate-800/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
           <div class="bg-slate-800/90 px-5 py-4 border-b border-slate-700"><i class="fas fa-cubes text-blue-400"></i> <span class="font-semibold">Geometry & Design Basis</span></div>
           <div class="p-5 space-y-4">
-            <div class="grid grid-cols-2 gap-4"><div><label>Tank Type</label><select id="tankType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="vertical">Vertical Cylindrical</option><option value="horizontal">Horizontal Cylindrical</option></select></div>
-            <div><label>Design Code</label><select id="designCode" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option>ASME RTP-1</option><option>BS 4994</option><option>EN 13121</option></select></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Diameter</label><div class="flex"><input type="number" id="diameter" value="2.0" step="0.1" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><span class="unit-symbol ml-1">m</span></div></div>
-            <div><label id="heightLabel">Shell Height / Length</label><div class="flex"><input type="number" id="shellHeight" value="4.0" step="0.1" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><span class="unit-symbol ml-1">m</span></div></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Top Head</label><select id="topHeadType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="dome">Dome (2:1 Ellipsoidal)</option><option value="flat">Flat Cover</option><option value="none">None</option></select></div>
-            <div><label>Corrosion Allowance (mm)</label><input type="number" id="corrosionAllowance" value="2.5" step="0.5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Joint Efficiency (seam)</label><input type="number" id="jointEfficiency" value="0.85" step="0.05" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Fabrication Class</label><select id="fabClass" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option>Class I (High)</option><option>Class II (Std)</option><option>Class III (Basic)</option></select></div></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Tank Type</label><select id="tankType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="vertical">Vertical Cylindrical</option><option value="horizontal">Horizontal Cylindrical</option></select></div>
+              <div><label>Design Code</label><select id="designCode" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option>ASME RTP-1</option><option>BS 4994</option><option>EN 13121</option></select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Diameter (m)</label><input type="number" id="diameter" value="2.0" step="0.1" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label id="heightLabel">Total Height / Length (m)</label><input type="number" id="shellHeight" value="4.0" step="0.1" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            
+            <div class="border-t border-slate-700 pt-3">
+              <label class="text-cyan-400 font-semibold block mb-2"><i class="fas fa-scissors mr-1"></i> Shell Segments / Thickness Zones</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs text-slate-400">Number of Structural Parts</label>
+                  <select id="numZones" class="w-full bg-slate-700 rounded-xl px-4 py-2.5">
+                    <option value="1">1 Zone (Uniform Thickness)</option>
+                    <option value="2">2 Zones (Bottom / Top)</option>
+                    <option value="3">3 Zones (Bottom / Mid / Top)</option>
+                    <option value="4">4 Zones (Equal Partitions)</option>
+                  </select>
+                </div>
+                <div class="text-xs bg-slate-900/60 p-2.5 rounded-xl border border-slate-700 text-slate-300 flex items-center">
+                  Calculated from the deepest hydrostatic pressure boundary of each partition boundary.
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Top Head</label><select id="topHeadType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="dome">Dome (2:1 Ellipsoidal)</option><option value="flat">Flat Cover</option><option value="none">None</option></select></div>
+              <div><label>Corrosion Allowance (mm)</label><input type="number" id="corrosionAllowance" value="2.5" step="0.5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Joint Efficiency (seam)</label><input type="number" id="jointEfficiency" value="0.85" step="0.05" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Fabrication Class</label><select id="fabClass" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option>Class I (High)</option><option>Class II (Std)</option><option>Class III (Basic)</option></select></div>
+            </div>
           </div>
         </div>
 
-        <!-- Operating & Environmental Loads -->
         <div class="bg-slate-800/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
           <div class="bg-slate-800/90 px-5 py-4 border-b border-slate-700"><i class="fas fa-tachometer-alt text-cyan-400"></i> <span class="font-semibold">Process, Cyclic & Environmental Loads</span></div>
           <div class="p-5 space-y-4">
-            <div class="grid grid-cols-2 gap-4"><div><label>Design Pressure (MPa)</label><input type="number" id="designPressure" value="0.0" step="0.02" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Test Pressure (MPa)</label><input type="number" id="testPressure" value="0.0" step="0.05" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div><label>Fluid Density</label><select id="fluidType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="water">Water (1000 kg/m³)</option><option value="hcl">HCl 30% (1150)</option><option value="naoh">NaOH 50% (1520)</option><option value="custom">Custom</option></select><div id="customDensityContainer" class="hidden mt-2"><input type="number" id="customDensity" placeholder="kg/m³" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Operating Temp (°C)</label><input type="number" id="operatingTemp" value="25" step="5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Installation Temp (°C)</label><input type="number" id="installTemp" value="15" step="5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Fatigue Cycles</label><input type="number" id="fatigueCycles" value="10000" step="1000" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Cyclic Pressure Amp. (MPa)</label><input type="number" id="cyclicAmplitude" value="0.1" step="0.02" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Design Pressure (MPa)</label><input type="number" id="designPressure" value="0.02" step="0.01" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Test Pressure (MPa)</label><input type="number" id="testPressure" value="0.05" step="0.01" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div>
+              <label>Fluid Density</label>
+              <select id="fluidType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="water">Water (1000 kg/m³)</option><option value="hcl">HCl 30% (1150)</option><option value="naoh">NaOH 50% (1520)</option><option value="custom">Custom</option></select>
+              <div id="customDensityContainer" class="hidden mt-2"><input type="number" id="customDensity" value="1000" placeholder="kg/m³" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Operating Temp (°C)</label><input type="number" id="operatingTemp" value="25" step="5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Installation Temp (°C)</label><input type="number" id="installTemp" value="15" step="5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Fatigue Cycles</label><input type="number" id="fatigueCycles" value="10000" step="1000" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Cyclic Pressure Amp. (MPa)</label><input type="number" id="cyclicAmplitude" value="0.03" step="0.01" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
             <div class="flex gap-4"><label class="flex items-center"><input type="checkbox" id="enableWind" class="override-toggle mr-2"> Wind Load</label><label class="flex items-center"><input type="checkbox" id="enableSeismic" class="override-toggle mr-2"> Seismic (PGA)</label></div>
-            <div class="grid grid-cols-2 gap-4 text-sm"><div><input type="number" id="windSpeed" placeholder="Wind speed (m/s)" class="w-full bg-slate-700 rounded-lg px-2 py-1"></div>
-            <div><select id="seismicZone" class="w-full bg-slate-700 rounded-lg px-2 py-1"><option value="0">0g</option><option value="0.1">0.1g</option><option value="0.2">0.2g</option><option value="0.3">0.3g</option><option value="0.4">0.4g</option></select></div></div>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div><input type="number" id="windSpeed" placeholder="Wind speed (m/s)" value="30" class="w-full bg-slate-700 rounded-lg px-2 py-1"></div>
+              <div><select id="seismicZone" class="w-full bg-slate-700 rounded-lg px-2 py-1"><option value="0">0g</option><option value="0.1">0.1g</option><option value="0.2">0.2g</option><option value="0.3">0.3g</option><option value="0.4">0.4g</option></select></div>
+            </div>
           </div>
         </div>
 
-        <!-- Advanced: Stiffeners, Bolts, NDT, Thermal, Lugs, Liner, Fire, Manway -->
         <div class="bg-slate-800/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
-          <div class="bg-slate-800/90 px-5 py-4 border-b border-slate-700"><i class="fas fa-cogs text-purple-400"></i> <span class="font-semibold">Structural & Safety Features</span></div>
+          <div class="bg-slate-800/90 px-5 py-4 border-b border-slate-700"><i class="fas fa-cogs text-purple-400"></i> <span class="font-semibold">Structural Feature Sizing Configurations</span></div>
           <div class="p-5 space-y-4">
-            <div class="grid grid-cols-2 gap-4"><div><label>External Pressure / Vacuum (MPa)</label><input type="number" id="externalPressure" value="0.0" step="0.005" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><span class="text-sm">Stiffener spacing:</span> <span id="stiffenerResult" class="text-cyan-300 text-sm">-</span></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Foundation Bolt Dia (mm)</label><input type="number" id="boltDiameter" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Number of Bolts</label><input type="number" id="boltCount" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>NDT Level</label><select id="ndtLevel" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="none">None</option><option value="basic">Basic (tap test)</option><option value="standard">Standard (UT spot)</option><option value="full">Full (100% UT)</option></select></div>
-            <div><label>FRP α (1/°C)</label><input type="number" id="alpha" value="1.2e-5" step="0.1e-5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Lifting Load per Lug (kN)</label><input type="number" id="liftLoad" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Pin Hole Dia (mm)</label><input type="number" id="lugHoleDia" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Liner Type</label><select id="linerType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="csm">CSM (Isophthalic)</option><option value="veil">Veil + Vinyl Ester</option><option value="teflon">PTFE / Thermoplastic</option></select></div>
-            <div><label>Fire Rating</label><select id="fireRating" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="none">None</option><option value="class1">Class 1 (BS 476)</option><option value="self">Self-Extinguishing V-0</option><option value="intumescent">Intumescent Coating</option></select></div></div>
-            <div class="grid grid-cols-2 gap-4"><div><label>Manway Diameter (mm)</label><input type="number" id="manwayDia" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
-            <div><label>Manway Pressure (MPa)</label><input type="number" id="manwayPressure" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>External Pressure / Vacuum (MPa)</label><input type="number" id="externalPressure" value="0.0" step="0.005" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><span class="text-xs text-slate-400">Stiffener spacing limit:</span> <div id="stiffenerResult" class="text-cyan-300 font-semibold text-sm">-</div></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Foundation Bolt Dia (mm)</label><input type="number" id="boltDiameter" value="24" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Number of Bolts</label><input type="number" id="boltCount" value="8" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>NDT Level</label><select id="ndtLevel" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="none">None</option><option value="basic">Basic</option><option value="standard">Standard</option><option value="full">Full UT</option></select></div>
+              <div><label>FRP α (1/°C)</label><input type="number" id="alpha" value="1.2e-5" step="0.1e-5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Lifting Load per Lug (kN)</label><input type="number" id="liftLoad" value="15" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Pin Hole Dia (mm)</label><input type="number" id="lugHoleDia" value="30" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Liner Type</label><select id="linerType" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="csm">CSM Layer</option><option value="veil">Veil + Vinyl Ester</option><option value="teflon">PTFE</option></select></div>
+              <div><label>Fire Rating</label><select id="fireRating" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="none">None</option><option value="class1">Class 1</option><option value="self">UL 94 V-0</option></select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>Manway Diameter (mm)</label><input type="number" id="manwayDia" value="500" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+              <div><label>Manway Pressure (MPa)</label><input type="number" id="manwayPressure" value="0.02" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
           </div>
         </div>
 
-        <!-- FRP Laminate & Overrides -->
         <div class="bg-slate-800/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
-          <div class="bg-slate-800/90 px-5 py-4 border-b border-slate-700"><i class="fas fa-database text-green-400"></i> <span class="font-semibold">FRP Laminate & Manual Overrides</span></div>
+          <div class="bg-slate-800/90 px-5 py-4 border-b border-slate-700"><i class="fas fa-database text-green-400"></i> <span class="font-semibold">FRP Ultimate Strength Profile</span></div>
           <div class="p-5 space-y-4">
-            <div class="grid grid-cols-2 gap-4"><div><label>FRP Preset</label><select id="frpPreset" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="custom">Custom</option><option value="iso">Isophthalic Polyester</option><option value="vinyl">Vinyl Ester</option><option value="epoxy">Epoxy FRP</option></select></div>
-            <div><label>UTS (MPa)</label><input type="number" id="tensileStrength" value="150" step="5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div></div>
-            <div class="flex gap-4"><label>Safety Factor</label><input type="range" id="safetyFactorSlider" min="5" max="10" step="0.1" value="5" class="flex-1"><span id="safetyFactorValue" class="w-10">5.0</span></div>
-            <div><label>Manual Required Thick Override (mm)</label><input type="number" id="manualRequiredThick" step="0.5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5" placeholder="Auto"></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label>FRP Preset</label><select id="frpPreset" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"><option value="custom">Custom</option><option value="iso">Isophthalic Polyester</option><option value="vinyl">Vinyl Ester</option></select></div>
+              <div><label>UTS (MPa)</label><input type="number" id="tensileStrength" value="150" step="5" class="w-full bg-slate-700 rounded-xl px-4 py-2.5"></div>
+            </div>
+            <div class="flex gap-4"><label>Safety Factor</label><input type="range" id="safetyFactorSlider" min="5" max="10" step="0.1" value="5.0" class="flex-1"><span id="safetyFactorValue" class="w-10">5.0</span></div>
           </div>
         </div>
 
-        <!-- Layer Builder -->
         <div class="bg-slate-800/70 backdrop-blur-sm rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
-          <div class="bg-slate-800/90 px-5 py-4 flex justify-between"><span class="font-semibold"><i class="fas fa-layer-group"></i> Ply Schedule (Laminate Construction)</span><button id="addLayerBtn" class="add-layer-btn text-xs px-3 py-1 rounded-lg"><i class="fas fa-plus"></i> Add Ply</button></div>
-          <div class="p-4 overflow-x-auto"><table class="layer-table"><thead><tr><th>Name</th><th>Density</th><th>mm/ply</th><th>Plies</th><th>Total</th><th></th></tr></thead><tbody id="layerTbody"></tbody></table>
-            <div class="mt-4 flex flex-wrap gap-3"><div class="bg-slate-700/50 p-2 rounded">📊 Laminate total: <strong id="totalLayerThick">0.00 mm</strong></div><div class="bg-slate-700/50 p-2 rounded">⚙️ Required (all loads): <strong id="requiredStructThickDisplay">0.00 mm</strong></div><div id="layerValidationMsg" class="text-xs px-3 py-1 rounded-full"></div></div>
+          <div class="bg-slate-800/90 px-5 py-4 flex justify-between"><span class="font-semibold"><i class="fas fa-layer-group"></i> Master Ply Layup Schedule</span><button id="addLayerBtn" class="add-layer-btn text-xs px-3 py-1 rounded-lg"><i class="fas fa-plus"></i> Add Ply</button></div>
+          <div class="p-4 overflow-x-auto">
+            <table class="layer-table">
+              <thead><tr><th>Name</th><th>Density (kg/m³)</th><th>mm/ply</th><th>Plies</th><th>Total</th><th></th></tr></thead>
+              <tbody id="layerTbody"></tbody>
+            </table>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT PANEL: Results & CAD -->
       <div class="space-y-6">
-        <div class="bg-slate-800/70 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden"><div class="p-4 flex justify-center"><canvas id="vesselCanvas" width="500" height="260" style="width:100%; max-width:500px; background:#0f172a; border-radius:18px;"></canvas></div></div>
-        
         <div class="bg-slate-800/70 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
-          <div class="bg-gradient-to-r px-5 py-4 flex justify-between"><span class="font-semibold"><i class="fas fa-chart-line"></i> Complete Design Summary</span><button id="exportPdfBtn" class="bg-blue-600 hover:bg-blue-500 px-4 py-1.5 rounded-xl text-sm"><i class="fas fa-file-pdf"></i> PDF Report</button></div>
-          <div class="p-5 grid grid-cols-2 gap-5">
-            <div><div class="text-slate-400 text-xs">🔻 Bottom final thickness</div><div class="text-2xl font-bold text-blue-300" id="bottomFinalDisplay">0.00 mm</div></div>
-            <div><div class="text-slate-400 text-xs">🔺 Upper zone thickness</div><div class="text-2xl font-bold text-cyan-300" id="upperFinalDisplay">0.00 mm</div></div>
-            <div><div class="text-slate-400 text-xs">⛺ Dome head thickness</div><div class="text-2xl font-bold text-amber-300" id="headFinalDisplay">0.00 mm</div></div>
-            <div><div class="text-slate-400 text-xs">📦 FRP weight (kg)</div><div class="text-2xl font-bold text-purple-300" id="weightDisplay">0 kg</div></div>
-            <div><div class="text-slate-400 text-xs">💰 Estimated Cost (USD)</div><div class="text-xl font-bold text-green-300" id="costDisplay">$0</div></div>
-            <div><div class="text-slate-400 text-xs">🔧 Joint Efficiency</div><div class="text-md" id="jointEfficiencyDisplay">0.85</div></div>
-          </div>
-          <div class="px-5 pb-3 text-xs text-slate-400 border-t border-slate-700 pt-2 grid grid-cols-2 gap-1">
-            <div>🌀 Stiffener: <span id="stiffenerInline">-</span></div><div>🔩 Bolts: <span id="boltInline">-</span></div>
-            <div>🔍 NDT: <span id="ndtInline">-</span></div><div>🌡️ Thermal stress: <span id="thermalInline">-</span></div>
-            <div>🏗️ Lug: <span id="lugInline">-</span></div><div>♻️ Fatigue: <span id="fatigueInline">-</span></div>
-            <div>🧪 Liner: <span id="linerInline">-</span></div><div>🔥 Fire: <span id="fireInline">-</span></div>
-            <div>🚪 Manway: <span id="manwayInline">-</span></div><div></div>
+          <div class="p-4 flex flex-col items-center">
+            <canvas id="vesselCanvas" width="500" height="340" style="width:100%; max-width:500px; background:#0f172a; border-radius:18px;"></canvas>
           </div>
         </div>
-        <div class="bg-slate-800/40 rounded-xl p-3 text-center text-xs text-slate-300 border border-slate-700"><i class="fas fa-microchip"></i> All engineering modules active. Laminate must meet required thickness (includes pressure, seismic, wind, external pressure, fatigue). Overrides available for manual control.</div>
+        
+        <div class="bg-slate-800/70 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 border-b border-slate-700 flex justify-between items-center">
+            <span class="font-semibold text-cyan-400"><i class="fas fa-divide mr-1"></i> Multi-Zone Structural Status</span>
+            <span class="text-xs bg-slate-700 px-2.5 py-1 rounded-full text-slate-300" id="masterThickIndicator">Master Layup: 0.00mm</span>
+          </div>
+          <div class="p-5 space-y-4" id="zoneListContainer">
+             </div>
+        </div>
+
+        <div class="bg-slate-800/70 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 border-b border-slate-700 flex justify-between items-center">
+            <span class="font-bold text-emerald-400"><i class="fas fa-clipboard-list mr-2"></i>Engineering Diagnostic Status</span>
+            <button id="exportPdfBtn" class="bg-blue-600 hover:bg-blue-500 px-4 py-1.5 rounded-xl text-sm"><i class="fas fa-file-pdf"></i> Report</button>
+          </div>
+          
+          <div class="p-5 grid grid-cols-2 gap-5 border-b border-slate-700/60">
+            <div><div class="text-slate-400 text-xs">🧪 Maximum Shell Req. Thick</div><div class="text-2xl font-bold text-blue-300" id="bottomFinalDisplay">0.00 mm</div></div>
+            <div><div class="text-slate-400 text-xs">⛺ Dome Head Thickness</div><div class="text-2xl font-bold text-amber-300" id="headFinalDisplay">0.00 mm</div></div>
+            <div><div class="text-slate-400 text-xs">📦 Calculated Weight</div><div class="text-2xl font-bold text-purple-300" id="weightDisplay">0 kg</div></div>
+            <div><div class="text-slate-400 text-xs">💰 Cost Estimate</div><div class="text-xl font-bold text-green-300" id="costDisplay">$0</div></div>
+          </div>
+
+          <div class="p-5 space-y-3 text-sm">
+            <div class="flex justify-between items-center bg-slate-900/30 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🌀 External Vacuum Stiffening</span>
+              <div id="statusStiffener">-</div>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/30 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🔩 Foundation Anchor Anchorages</span>
+              <div id="statusBolts">-</div>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/30 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🌡️ Thermal Expansion Boundary</span>
+              <div id="statusThermal">-</div>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/30 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🏗️ Lifting Lug Lug Sizing Shear</span>
+              <div id="statusLug">-</div>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/30 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-slate-300">♻️ Cyclic Fatigue Amplitude</span>
+              <div id="statusFatigue">-</div>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/30 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🚪 Manway Structural Reinforcement</span>
+              <div id="statusManway">-</div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -149,120 +253,454 @@
   <script>
     // ---------- DOM Elements ----------
     const tankType = document.getElementById('tankType'), diameterEl = document.getElementById('diameter'), shellHeightEl = document.getElementById('shellHeight');
+    const numZonesEl = document.getElementById('numZones'), zoneListContainer = document.getElementById('zoneListContainer'), masterThickIndicator = document.getElementById('masterThickIndicator');
     const fluidType = document.getElementById('fluidType'), customDensityDiv = document.getElementById('customDensityContainer'), customDensity = document.getElementById('customDensity');
     const tensileStrength = document.getElementById('tensileStrength'), safetySlider = document.getElementById('safetyFactorSlider'), safetyValSpan = document.getElementById('safetyFactorValue');
     const topHeadType = document.getElementById('topHeadType'), designPressure = document.getElementById('designPressure'), testPressure = document.getElementById('testPressure');
     const operatingTemp = document.getElementById('operatingTemp'), installTemp = document.getElementById('installTemp');
     const enableWind = document.getElementById('enableWind'), windSpeed = document.getElementById('windSpeed');
     const enableSeismic = document.getElementById('enableSeismic'), seismicZone = document.getElementById('seismicZone');
-    const corrosionAllowance = document.getElementById('corrosionAllowance'), manualRequiredThick = document.getElementById('manualRequiredThick');
-    const jointEfficiency = document.getElementById('jointEfficiency');
+    const corrosionAllowance = document.getElementById('corrosionAllowance'), jointEfficiency = document.getElementById('jointEfficiency');
     const externalPressure = document.getElementById('externalPressure'), boltDiameter = document.getElementById('boltDiameter'), boltCount = document.getElementById('boltCount'), ndtLevel = document.getElementById('ndtLevel');
     const alpha = document.getElementById('alpha'), liftLoad = document.getElementById('liftLoad'), lugHoleDia = document.getElementById('lugHoleDia');
     const linerType = document.getElementById('linerType'), fireRating = document.getElementById('fireRating'), manwayDia = document.getElementById('manwayDia'), manwayPressure = document.getElementById('manwayPressure');
     const fatigueCycles = document.getElementById('fatigueCycles'), cyclicAmplitude = document.getElementById('cyclicAmplitude');
-    const frpPreset = document.getElementById('frpPreset');
     const canvas = document.getElementById('vesselCanvas'), ctx = canvas.getContext('2d');
-    // Output spans
-    const bottomFinalDisplay = document.getElementById('bottomFinalDisplay'), upperFinalDisplay = document.getElementById('upperFinalDisplay'), headFinalDisplay = document.getElementById('headFinalDisplay');
-    const weightDisplay = document.getElementById('weightDisplay'), costDisplay = document.getElementById('costDisplay'), jointEfficiencyDisplay = document.getElementById('jointEfficiencyDisplay');
-    const stiffenerInline = document.getElementById('stiffenerInline'), boltInline = document.getElementById('boltInline'), ndtInline = document.getElementById('ndtInline'), thermalInline = document.getElementById('thermalInline');
-    const lugInline = document.getElementById('lugInline'), fatigueInline = document.getElementById('fatigueInline'), linerInline = document.getElementById('linerInline'), fireInline = document.getElementById('fireInline'), manwayInline = document.getElementById('manwayInline');
-    const totalLayerThickSpan = document.getElementById('totalLayerThick'), requiredStructThickDisplay = document.getElementById('requiredStructThickDisplay'), layerValidationMsg = document.getElementById('layerValidationMsg');
+    
+    // Checkbox Scope Targets
+    const calcStiffener = document.getElementById('calcStiffener');
+    const calcBolts = document.getElementById('calcBolts');
+    const calcThermal = document.getElementById('calcThermal');
+    const calcLug = document.getElementById('calcLug');
+    const calcFatigue = document.getElementById('calcFatigue');
+    const calcManway = document.getElementById('calcManway');
+
+    // Status Badge Elements
+    const statusStiffener = document.getElementById('statusStiffener');
+    const statusBolts = document.getElementById('statusBolts');
+    const statusThermal = document.getElementById('statusThermal');
+    const statusLug = document.getElementById('statusLug');
+    const statusFatigue = document.getElementById('statusFatigue');
+    const statusManway = document.getElementById('statusManway');
+
+    // Summaries
+    const bottomFinalDisplay = document.getElementById('bottomFinalDisplay'), headFinalDisplay = document.getElementById('headFinalDisplay');
+    const weightDisplay = document.getElementById('weightDisplay'), costDisplay = document.getElementById('costDisplay');
     const layerTbody = document.getElementById('layerTbody'), addLayerBtn = document.getElementById('addLayerBtn');
     
-    // Units
-    let currentUnit = 'metric';
-    document.getElementById('unitToggle').querySelectorAll('.unit-option').forEach(opt => opt.addEventListener('click', () => { document.querySelectorAll('.unit-option').forEach(o=>o.classList.remove('unit-active')); opt.classList.add('unit-active'); currentUnit = opt.dataset.unit; refreshAll(); }));
-    
-    // Geometry & conversions
-    function getDiameterM() { let v=parseFloat(diameterEl.value)||0.5; return currentUnit==='metric'?v:v*0.3048; }
-    function getShellHeightM() { let v=parseFloat(shellHeightEl.value)||0; return currentUnit==='metric'?v:v*0.3048; }
-    function getDesignPressureMPa() { let p=parseFloat(designPressure.value)||0; return currentUnit==='metric'?p:p*0.00689476; }
-    function getTestPressureMPa() { let p=parseFloat(testPressure.value)||0; return currentUnit==='metric'?p:p*0.00689476; }
-    function getCorrosionAllowanceMM() { return parseFloat(corrosionAllowance.value)||2.5; }
-    function getJointEfficiency() { return parseFloat(jointEfficiency.value)||0.85; }
-    function getExternalPressureMPa() { let p=parseFloat(externalPressure.value)||0; return currentUnit==='metric'?p:p*0.00689476; }
-    
-    // FRP properties
-    function getTempDerating() { let temp=parseFloat(operatingTemp.value)||25; let factor=temp<=60?1.0:Math.max(0.7,1-(temp-60)*0.005); return factor; }
-    function getEffectiveUTS() { return (parseFloat(tensileStrength.value)||150)*getTempDerating(); }
-    function getSafetyFactor() { return parseFloat(safetySlider.value)||5; }
-    function getDesignStress() { return getEffectiveUTS()/getSafetyFactor() * getJointEfficiency(); }
-    function getFluidDensity() { if(fluidType.value==='custom') return parseFloat(customDensity.value)||1000; let map={water:1000, hcl:1150, naoh:1520}; return map[fluidType.value]||1000; }
-    function getHydrostaticBottomMPA() { let head=tankType.value==='vertical'?getShellHeightM():getDiameterM(); return (getFluidDensity()*9.81*head)/1e6; }
-    function getWindPressureMPa() { if(!enableWind.checked) return 0; let v=parseFloat(windSpeed.value)||0; if(currentUnit!=='metric') v=v*0.3048; let qz=0.613*v*v; return qz*0.001*1.2/1000; }
-    function getSeismicAdditionalMPa() { if(!enableSeismic.checked) return 0; let pga=parseFloat(seismicZone.value)||0; let H=tankType.value==='vertical'?getShellHeightM():getDiameterM(); return 0.7*pga*1.2*getFluidDensity()*9.81*H/1e6; }
-    function getTotalBottomPressure() { return getHydrostaticBottomMPA()+getDesignPressureMPa()+getWindPressureMPa()+getSeismicAdditionalMPa(); }
-    function getRequiredStructuralThickness() { let man=parseFloat(manualRequiredThick.value); if(!isNaN(man) && man>0) return Math.max(man,3.0); let P=getTotalBottomPressure(), D=getDiameterM(), sigma=getDesignStress(); if(P<=0||D<=0||sigma<=0) return 3.0; let t=(P*D*1000)/(2*sigma); return Math.max(t,3.0); }
-    
-    // Stiffener rings
-    function stiffenerCheck() { let Pext=getExternalPressureMPa(); if(Pext<=0) return "No vacuum"; let D=getDiameterM(), t_used=getEffectiveStructuralUsed()/1000; let E=10000; let Lmax=0.5*D*Math.pow(t_used/D,1.5)*Math.sqrt(E/Pext); return Lmax>0?`Max spacing: ${Lmax.toFixed(2)} m`:"Unstable"; }
-    // Foundation bolts
-    function boltCheck() { if(tankType.value!=='vertical') return "N/A"; let dia=parseFloat(boltDiameter.value)||0; let n=parseInt(boltCount.value)||0; if(dia<=0||n<=0) return "Enter data"; let weight=computeWeight()*9.81; let moment=weight*(getShellHeightM()/2)*0.1; let radius=getDiameterM()/2; let area=Math.PI*Math.pow(dia/1000,2)/4; let stress=moment/(n*radius)/area/1e6; let allow=150; return stress<allow?`OK (${stress.toFixed(1)} MPa)`:`High stress ${stress.toFixed(1)} MPa`; }
-    // NDT
-    function ndtCheck() { let lvl=ndtLevel.value; if(lvl==='none') return "Visual only"; if(lvl==='basic') return "Tap test + visual"; if(lvl==='standard') return "UT spot scan"; return "100% UT + RT"; }
-    // Thermal stress
-    function thermalStressMPa() { let dT=(parseFloat(operatingTemp.value)||25)-(parseFloat(installTemp.value)||15); let a=parseFloat(alpha.value)||1.2e-5; let E=10000; return Math.abs(a*E*dT); }
-    function thermalCheck() { let stress=thermalStressMPa(); let allow=getDesignStress()*0.8; return stress<=allow?`OK (${stress.toFixed(1)} MPa)`:`High (${stress.toFixed(1)} MPa)`; }
-    // Lifting lug
-    function lugDesign() { let loadKN=parseFloat(liftLoad.value)||0; let pin=parseFloat(lugHoleDia.value)||25; if(loadKN<=0||pin<=0) return "N/A"; let F=loadKN*1000; let allowBearing=70; let thick=F/(pin*allowBearing); thick=Math.max(thick,8); let weldStress=F/(2*50*thick*0.707)/1000; return `${thick.toFixed(1)}mm / weld ${weldStress.toFixed(1)}MPa`; }
-    // Fatigue
-    function fatigueCheck() { let cycles=parseFloat(fatigueCycles.value)||0; let amp=parseFloat(cyclicAmplitude.value)||0; if(cycles<=0||amp<=0) return "N/A"; let sigma_alt=amp*getDiameterM()*1000/(2*getEffectiveStructuralUsed()); let limit=30; return sigma_alt<limit?`OK (${sigma_alt.toFixed(1)} MPa)`:`Limited life`; }
-    // Liner
-    function linerCheck() { let l=linerType.value; if(l==='csm') return "Good (std chemicals)"; if(l==='veil') return "Excellent (acids/alkalis)"; return "Premium (PTFE)"; }
-    // Fire
-    function fireCheck() { let f=fireRating.value; if(f==='none') return "Combustible"; if(f==='class1') return "Class 1 flame spread"; if(f==='self') return "UL 94 V-0 self-ext"; return "Intumescent (1hr)"; }
-    // Manway
-    function manwayCheck() { let d_mm=parseFloat(manwayDia.value)||0; let P=parseFloat(manwayPressure.value)||0; if(d_mm<=0||P<=0) return "N/A"; let t_req=getRequiredStructuralThickness(); let d_m=d_mm/1000; let A_req=P*d_m*1000/(2*getDesignStress()); let t_act=getEffectiveStructuralUsed(); let A_avail=(t_act-t_req)*d_m*1000; return A_avail>=A_req?`OK (${A_avail.toFixed(0)} mm²)`:`Needs ${(A_req-A_avail).toFixed(0)} mm²`; }
-    
-    // Layer management
-    let layers = [{ name:'Inner CSM', density:1400, thicknessPerPly:0.6, plies:3},{ name:'Woven Roving', density:1850, thicknessPerPly:1.2, plies:4},{ name:'Outer Veil', density:1200, thicknessPerPly:0.4, plies:1}];
-    function renderLayers(){ let total=0; layerTbody.innerHTML=''; layers.forEach((l,idx)=>{ let lt=l.thicknessPerPly*l.plies; total+=lt; let row=layerTbody.insertRow(); row.insertCell(0).innerHTML=`<input type="text" value="${l.name}" class="w-24 bg-slate-700 rounded px-1 text-xs layer-name" data-idx="${idx}">`; row.insertCell(1).innerHTML=`<input type="number" step="10" value="${l.density}" class="w-20 bg-slate-700 rounded text-xs layer-density" data-idx="${idx}">`; row.insertCell(2).innerHTML=`<input type="number" step="0.1" value="${l.thicknessPerPly}" class="w-16 bg-slate-700 rounded text-xs layer-tpp" data-idx="${idx}">`; row.insertCell(3).innerHTML=`<input type="number" step="1" value="${l.plies}" class="w-16 bg-slate-700 rounded text-xs layer-plies" data-idx="${idx}">`; row.insertCell(4).innerHTML=`${lt.toFixed(2)} mm`; let del=document.createElement('button'); del.innerHTML='<i class="fas fa-trash text-red-400"></i>'; del.onclick=()=>{layers.splice(idx,1); renderLayers(); refreshAll();}; row.insertCell(5).appendChild(del); }); totalLayerThickSpan.innerText=total.toFixed(2); attachLayerEvents(); refreshAll(); }
-    function attachLayerEvents(){ document.querySelectorAll('.layer-name').forEach(i=>i.addEventListener('change',e=>{let idx=e.target.dataset.idx;layers[idx].name=e.target.value;renderLayers();})); document.querySelectorAll('.layer-density').forEach(i=>i.addEventListener('change',e=>{let idx=e.target.dataset.idx;layers[idx].density=parseFloat(e.target.value);renderLayers();})); document.querySelectorAll('.layer-tpp').forEach(i=>i.addEventListener('change',e=>{let idx=e.target.dataset.idx;layers[idx].thicknessPerPly=parseFloat(e.target.value);renderLayers();})); document.querySelectorAll('.layer-plies').forEach(i=>i.addEventListener('change',e=>{let idx=e.target.dataset.idx;layers[idx].plies=parseInt(e.target.value);renderLayers();})); }
-    function getActualLayerThick(){ let t=0; layers.forEach(l=>t+=l.thicknessPerPly*l.plies); return t; }
-    function getEffectiveStructuralUsed(){ return Math.max(getActualLayerThick(), getRequiredStructuralThickness()); }
-    function getHeadFinal(){ if(topHeadType.value==='none') return 0; let P=getTotalBottomPressure(), D=getDiameterM(), sigma=getDesignStress(); let struct; if(topHeadType.value==='dome'){ let denom=2*sigma*1-0.2*P; struct=denom>0?(P*D*1000)/denom:3.0;} else{ struct=0.5*D*Math.sqrt(P/sigma)*1000;} struct=Math.max(struct,3.0); let used=Math.max(struct,getActualLayerThick()); return used+getCorrosionAllowanceMM(); }
-    function computeSurfaceArea(){ let D=getDiameterM(), H=getShellHeightM(), r=D/2; let cyl=Math.PI*D*H, heads=0; if(tankType.value==='vertical') heads=topHeadType.value==='dome'?2.3*Math.PI*r*r:(topHeadType.value==='flat'?Math.PI*r*r:0); else heads=2*Math.PI*r*r*1.2; return cyl+heads; }
-    function computeWeight(){ let used=getEffectiveStructuralUsed()+getCorrosionAllowanceMM(); let vol=computeSurfaceArea()*(used/1000); return vol*1850; }
-    function costEstimate(){ let weight=computeWeight(); let matCost=weight*8.5; let labor=weight*3.2; let overhead=matCost*0.15; return Math.round(matCost+labor+overhead); }
-    
-    // Refresh all
-    function refreshAll(){
-      jointEfficiencyDisplay.innerText=getJointEfficiency().toFixed(2);
-      let required=getRequiredStructuralThickness(); let actualLayer=getActualLayerThick(); let used=Math.max(required,actualLayer);
-      requiredStructThickDisplay.innerText=required.toFixed(2); totalLayerThickSpan.innerText=actualLayer.toFixed(2);
-      let bottomFinal=used+getCorrosionAllowanceMM(); upperFinalDisplay.innerText=bottomFinal.toFixed(2); bottomFinalDisplay.innerText=bottomFinal.toFixed(2);
-      headFinalDisplay.innerText=getHeadFinal().toFixed(2);
-      let weight=computeWeight(); weightDisplay.innerText=Math.round(weight).toLocaleString();
-      costDisplay.innerText=`$${costEstimate().toLocaleString()}`;
-      stiffenerInline.innerText=stiffenerCheck(); boltInline.innerText=boltCheck(); ndtInline.innerText=ndtCheck();
-      thermalInline.innerText=thermalCheck(); lugInline.innerText=lugDesign(); fatigueInline.innerText=fatigueCheck();
-      linerInline.innerText=linerCheck(); fireInline.innerText=fireCheck(); manwayInline.innerText=manwayCheck();
-      let msg=actualLayer>=required-0.1?'✅ Laminate meets all loads':'⚠️ Laminate insufficient';
-      layerValidationMsg.className=`text-xs px-3 py-1 rounded-full ${actualLayer>=required?'bg-green-900/60 text-green-300 border-green-600':'bg-red-900/60 text-red-300 border-red-600'}`;
-      layerValidationMsg.innerHTML=msg;
+    let zoneData = []; 
+
+    // Geometric calculations (Pure Metric Setup)
+    function getDiameterM() { return parseFloat(diameterEl.value) || 0.5; }
+    function getShellHeightM() { return parseFloat(shellHeightEl.value) || 0; }
+    function getDesignPressureMPa() { return parseFloat(designPressure.value) || 0; }
+    function getCorrosionAllowanceMM() { return parseFloat(corrosionAllowance.value) || 0; }
+    function getJointEfficiency() { return parseFloat(jointEfficiency.value) || 1.0; }
+    function getExternalPressureMPa() { return parseFloat(externalPressure.value) || 0; }
+    function getTempDerating() { let temp = parseFloat(operatingTemp.value) || 25; return temp <= 60 ? 1.0 : Math.max(0.7, 1 - (temp - 60) * 0.005); }
+    function getEffectiveUTS() { return (parseFloat(tensileStrength.value) || 150) * getTempDerating(); }
+    function getSafetyFactor() { return parseFloat(safetySlider.value) || 5; }
+    function getDesignStress() { return (getEffectiveUTS() / getSafetyFactor()) * getJointEfficiency(); }
+    function getFluidDensity() { if (fluidType.value === 'custom') return parseFloat(customDensity.value) || 1000; let map = { water: 1000, hcl: 1150, naoh: 1520 }; return map[fluidType.value] || 1000; }
+    function getWindPressureMPa() { if (!enableWind.checked) return 0; let v = parseFloat(windSpeed.value) || 0; return (0.613 * v * v) * 0.001 * 1.2 / 1000; }
+    function getSeismicAdditionalMPa() { if (!enableSeismic.checked) return 0; let pga = parseFloat(seismicZone.value) || 0; return 0.7 * pga * 1.2 * getFluidDensity() * 9.81 * getShellHeightM() / 1e6; }
+
+    let layers = [
+      { name: 'Inner CSM', density: 1400, thicknessPerPly: 0.6, plies: 3 },
+      { name: 'Woven Roving', density: 1850, thicknessPerPly: 1.2, plies: 4 },
+      { name: 'Outer Veil', density: 1200, thicknessPerPly: 0.4, plies: 1 }
+    ];
+
+    function getActualLayerThick() { let t=0; layers.forEach(l=>t+=l.thicknessPerPly*l.plies); return t; }
+
+    // Multi-Zone Segments Array Setup
+    function setupZones() {
+      let count = parseInt(numZonesEl.value) || 1;
+      let container = document.getElementById('zoneListContainer');
+      let existingOverrides = zoneData.map(z => z.manualOverride);
+      
+      zoneData = [];
+      container.innerHTML = "";
+      let totalH = getShellHeightM();
+      
+      for(let i = 0; i < count; i++) {
+        let zoneIndex = i + 1;
+        let depthAtBottom = (totalH / count) * zoneIndex;
+        let savedOverride = existingOverrides[i] !== undefined ? existingOverrides[i] : "";
+
+        zoneData.push({
+          id: zoneIndex,
+          depthForHydro: tankType.value === 'vertical' ? depthAtBottom : getDiameterM(),
+          manualOverride: savedOverride,
+          requiredThick: 3.0,
+          finalThick: 5.5
+        });
+
+        let div = document.createElement('div');
+        div.className = "bg-slate-900/40 p-3 rounded-xl border border-slate-700/70 flex flex-wrap justify-between items-center gap-2";
+        div.innerHTML = `
+          <div class="text-xs font-mono">
+            <span class="text-cyan-400 font-bold">Zone ${zoneIndex} (${((totalH/count)*i).toFixed(1)}m - ${depthAtBottom.toFixed(1)}m)</span>
+            <span id="zoneCalcDisplay_${i}" class="text-slate-400 block mt-0.5">...</span>
+          </div>
+          <div class="flex items-center space-x-3 text-xs">
+            <div>
+              <input type="number" id="zoneOverride_${i}" step="0.5" placeholder="Auto mm" class="w-20 bg-slate-700 rounded px-1.5 py-1 text-center font-mono zone-input" data-idx="${i}" value="${savedOverride}">
+            </div>
+            <div class="bg-slate-800 px-3 py-1 rounded border border-slate-700 text-right">
+              <span class="text-[10px] text-slate-400 block uppercase font-sans">Wall Size</span>
+              <strong id="zoneTotalDisplay_${i}" class="text-emerald-400 font-mono text-xs">0.00 mm</strong>
+            </div>
+            <div id="zoneBadge_${i}">-</div>
+          </div>
+        `;
+        container.appendChild(div);
+      }
+      
+      document.querySelectorAll('.zone-input').forEach(el => {
+        el.addEventListener('input', (e) => {
+          let idx = parseInt(e.target.dataset.idx);
+          zoneData[idx].manualOverride = e.target.value !== "" ? parseFloat(e.target.value) : "";
+          refreshAll();
+        });
+      });
+    }
+
+    // Process Thickness calculations across zones
+    function calculateZoneThicknesses() {
+      let sigma = getDesignStress();
+      let D = getDiameterM();
+      let masterActual = getActualLayerThick();
+      let maxShellRequired = 3.0;
+      
+      zoneData.forEach((zone, idx) => {
+        let hydroPressure = (getFluidDensity() * 9.81 * zone.depthForHydro) / 1e6;
+        let totalPressure = hydroPressure + getDesignPressureMPa() + getWindPressureMPa() + getSeismicAdditionalMPa();
+        
+        let calculatedThick = (totalPressure * D * 1000) / (2 * sigma);
+        let reqThick = Math.max(calculatedThick, 3.0);
+        zone.requiredThick = reqThick;
+
+        let chosenBase = (zone.manualOverride !== "" && !isNaN(zone.manualOverride)) ? zone.manualOverride : reqThick;
+        zone.finalThick = Math.max(chosenBase, masterActual);
+        
+        if (zone.finalThick > maxShellRequired) maxShellRequired = zone.finalThick;
+
+        let displayCalc = document.getElementById(`zoneCalcDisplay_${idx}`);
+        let displayTotal = document.getElementById(`zoneTotalDisplay_${idx}`);
+        let badgeContainer = document.getElementById(`zoneBadge_${idx}`);
+        
+        if(displayCalc && displayTotal) {
+          displayCalc.innerText = `Req: ${reqThick.toFixed(1)}mm (P: ${totalPressure.toFixed(3)} MPa)`;
+          displayTotal.innerText = `${(zone.finalThick + getCorrosionAllowanceMM()).toFixed(2)} mm`;
+          
+          if (masterActual >= reqThick) {
+            badgeContainer.innerHTML = `<span class="badge-pass">PASS</span>`;
+          } else {
+            badgeContainer.innerHTML = `<span class="badge-fail">FAIL</span>`;
+          }
+        }
+      });
+
+      bottomFinalDisplay.innerText = `${(maxShellRequired + getCorrosionAllowanceMM()).toFixed(2)} mm`;
+      masterThickIndicator.innerText = `Master Plies: ${masterActual.toFixed(2)}mm`;
+    }
+
+    function getHeadFinal() {
+      if(topHeadType.value==='none') return 0;
+      let P = (getFluidDensity() * 9.81 * getShellHeightM()) / 1e6 + getDesignPressureMPa();
+      let D = getDiameterM(), sigma = getDesignStress();
+      let struct = 3.0;
+      if(topHeadType.value==='dome') {
+        let denom = 2 * sigma - 0.2 * P;
+        struct = denom > 0 ? (P * D * 1000) / denom : 3.0;
+      } else {
+        struct = 0.5 * D * Math.sqrt(P / sigma) * 1000;
+      }
+      return Math.max(struct, 3.0) + getCorrosionAllowanceMM();
+    }
+
+    function computeWeight() {
+      let D = getDiameterM(), r = D / 2;
+      let totalH = getShellHeightM();
+      let zoneCount = zoneData.length || 1;
+      let segmentH = totalH / zoneCount;
+      let totalCylVol = 0;
+
+      zoneData.forEach(zone => {
+        let tTotalM = (zone.finalThick + getCorrosionAllowanceMM()) / 1000;
+        let outerRadius = r + tTotalM;
+        let sliceVol = Math.PI * (Math.pow(outerRadius, 2) - Math.pow(r, 2)) * segmentH;
+        totalCylVol += sliceVol;
+      });
+
+      let headsVol = 0;
+      if (topHeadType.value === 'dome') headsVol = 2.3 * Math.PI * r * r * (getHeadFinal() / 1000);
+      else if (topHeadType.value === 'flat') headsVol = Math.PI * r * r * (getHeadFinal() / 1000);
+      
+      return (totalCylVol + headsVol) * 1850; 
+    }
+
+    function costEstimate() {
+      let w = computeWeight();
+      return Math.round(w * 8.5 + w * 3.2 + (w * 8.5) * 0.15);
+    }
+
+    // ---------- Pass / Fail Diagnostic Modules ----------
+    function processDiagnostics() {
+      let maxThick = zoneData.length ? zoneData[zoneData.length-1].finalThick : 5;
+
+      // 1. Vacuum Stiffeners
+      if (!calcStiffener.checked) {
+        statusStiffener.innerHTML = `<span class="badge-disabled">MUTED</span>`;
+      } else {
+        let Pext = getExternalPressureMPa();
+        if (Pext <= 0) {
+          statusStiffener.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(No Vacuum Load)</span>`;
+        } else {
+          let Lmax = 0.5 * getDiameterM() * Math.pow((maxThick/1000)/getDiameterM(), 1.5) * Math.sqrt(10000 / Pext);
+          if (Lmax > 0.5) {
+            statusStiffener.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(Ring space: ${Lmax.toFixed(2)}m)</span>`;
+          } else {
+            statusStiffener.innerHTML = `<span class="badge-fail">FAIL</span> <span class="text-xs text-red-400">(Buckling risk)</span>`;
+          }
+        }
+      }
+
+      // 2. Foundation Bolts
+      if (!calcBolts.checked) {
+        statusBolts.innerHTML = `<span class="badge-disabled">MUTED</span>`;
+      } else {
+        if (tankType.value !== 'vertical') {
+          statusBolts.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(Horizontal N/A)</span>`;
+        } else {
+          let dia = parseFloat(boltDiameter.value) || 0;
+          let n = parseInt(boltCount.value) || 0;
+          let weight = computeWeight() * 9.81;
+          let moment = weight * (getShellHeightM() / 2) * 0.1;
+          let area = Math.PI * Math.pow(dia / 1000, 2) / 4;
+          let stress = area > 0 && n > 0 ? (moment / (n * (getDiameterM()/2)) / area / 1e6) : 999;
+          if (stress < 120) {
+            statusBolts.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(${stress.toFixed(1)} MPa structural safety)</span>`;
+          } else {
+            statusBolts.innerHTML = `<span class="badge-fail">FAIL</span> <span class="text-xs text-red-400">(${stress.toFixed(1)} MPa overstress)</span>`;
+          }
+        }
+      }
+
+      // 3. Thermal Expansion
+      if (!calcThermal.checked) {
+        statusThermal.innerHTML = `<span class="badge-disabled">MUTED</span>`;
+      } else {
+        let dT = Math.abs((parseFloat(operatingTemp.value) || 25) - (parseFloat(installTemp.value) || 15));
+        let stress = (parseFloat(alpha.value) || 1.2e-5) * 10000 * dT;
+        if (stress <= (getDesignStress() * 0.8)) {
+          statusThermal.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(${stress.toFixed(1)} MPa stress verified)</span>`;
+        } else {
+          statusThermal.innerHTML = `<span class="badge-fail">FAIL</span> <span class="text-xs text-red-400">(${stress.toFixed(1)} MPa exceeds limit)</span>`;
+        }
+      }
+
+      // 4. Lifting Lug
+      if (!calcLug.checked) {
+        statusLug.innerHTML = `<span class="badge-disabled">MUTED</span>`;
+      } else {
+        let loadKN = parseFloat(liftLoad.value) || 0;
+        let pin = parseFloat(lugHoleDia.value) || 25;
+        let minReqThick = (loadKN * 1000) / (pin * 70);
+        if (minReqThick <= 12) {
+          statusLug.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(Req: ${Math.max(minReqThick, 8).toFixed(1)}mm)</span>`;
+        } else {
+          statusLug.innerHTML = `<span class="badge-fail">FAIL</span> <span class="text-xs text-red-400">(Pin bearing shear failure)</span>`;
+        }
+      }
+
+      // 5. Cyclic Fatigue
+      if (!calcFatigue.checked) {
+        statusFatigue.innerHTML = `<span class="badge-disabled">MUTED</span>`;
+      } else {
+        let amp = parseFloat(cyclicAmplitude.value) || 0;
+        let sigma_alt = (amp * getDiameterM() * 1000) / (2 * maxThick);
+        if (sigma_alt < 25) {
+          statusFatigue.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(${sigma_alt.toFixed(1)} MPa amplitude range)</span>`;
+        } else {
+          statusFatigue.innerHTML = `<span class="badge-fail">FAIL</span> <span class="text-xs text-red-400">(${sigma_alt.toFixed(1)} MPa cycles too high)</span>`;
+        }
+      }
+
+      // 6. Manway Cutout Reinforcement
+      if (!calcManway.checked) {
+        statusManway.innerHTML = `<span class="badge-disabled">MUTED</span>`;
+      } else {
+        let d_mm = parseFloat(manwayDia.value) || 0;
+        let P = parseFloat(manwayPressure.value) || 0;
+        let A_req = (P * (d_mm / 1000) * 1000) / (2 * getDesignStress());
+        let A_avail = (maxThick - 3.0) * (d_mm / 1000) * 1000;
+        if (A_avail >= A_req) {
+          statusManway.innerHTML = `<span class="badge-pass">PASS</span> <span class="text-xs text-slate-400">(Reinforcement balanced)</span>`;
+        } else {
+          statusManway.innerHTML = `<span class="badge-fail">FAIL</span> <span class="text-xs text-red-400">(Needs nozzle reinforcing pad)</span>`;
+        }
+      }
+    }
+
+    // ---------- Ply Layer Handling ----------
+    function renderLayers() {
+      layerTbody.innerHTML = '';
+      layers.forEach((l, idx) => {
+        let lt = l.thicknessPerPly * l.plies;
+        let row = layerTbody.insertRow();
+        row.insertCell(0).innerHTML = `<input type="text" value="${l.name}" class="w-24 bg-slate-700 rounded px-1 text-xs layer-name" data-idx="${idx}">`;
+        row.insertCell(1).innerHTML = `<input type="number" step="10" value="${l.density}" class="w-20 bg-slate-700 rounded text-xs layer-density" data-idx="${idx}">`;
+        row.insertCell(2).innerHTML = `<input type="number" step="0.1" value="${l.thicknessPerPly}" class="w-16 bg-slate-700 rounded text-xs layer-tpp" data-idx="${idx}">`;
+        row.insertCell(3).innerHTML = `<input type="number" step="1" value="${l.plies}" class="w-16 bg-slate-700 rounded text-xs layer-plies" data-idx="${idx}">`;
+        row.insertCell(4).innerHTML = `<span class="font-mono">${lt.toFixed(2)} mm</span>`;
+        
+        let del = document.createElement('button');
+        del.innerHTML = '<i class="fas fa-trash text-red-400"></i>';
+        del.onclick = () => { layers.splice(idx, 1); renderLayers(); refreshAll(); };
+        row.insertCell(5).appendChild(del);
+      });
+      attachLayerEvents();
+    }
+
+    function attachLayerEvents() {
+      document.querySelectorAll('.layer-name').forEach(i=>i.addEventListener('change',e=>{layers[e.target.dataset.idx].name=e.target.value; refreshAll();}));
+      document.querySelectorAll('.layer-density').forEach(i=>i.addEventListener('change',e=>{layers[e.target.dataset.idx].density=parseFloat(e.target.value); refreshAll();}));
+      document.querySelectorAll('.layer-tpp').forEach(i=>i.addEventListener('change',e=>{layers[e.target.dataset.idx].thicknessPerPly=parseFloat(e.target.value); refreshAll();}));
+      document.querySelectorAll('.layer-plies').forEach(i=>i.addEventListener('change',e=>{layers[e.target.dataset.idx].plies=parseInt(e.target.value); refreshAll();}));
+    }
+
+    // ---------- 2D Visualizer ----------
+    function drawVessel() {
+      if(!ctx) return;
+      let D = getDiameterM(), H = getShellHeightM();
+      ctx.clearRect(0, 0, 500, 340);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 500, 340);
+      
+      let count = zoneData.length || 1;
+      if (tankType.value === 'vertical') {
+        let maxDiamPx = 110, canvasH = 220;
+        let xCenter = 250;
+        let yStart = 40;
+        
+        zoneData.forEach((zone, idx) => {
+          let segHeightPx = canvasH / count;
+          let yZoneTop = yStart + (segHeightPx * idx);
+          let relativeThicknessFactor = 4 + (zone.finalThick / 5);
+          let zoneWidth = maxDiamPx + (relativeThicknessFactor * 2);
+          
+          ctx.fillStyle = idx % 2 === 0 ? '#1e40af' : '#2563eb';
+          ctx.fillRect(xCenter - zoneWidth/2, yZoneTop, zoneWidth, segHeightPx);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.strokeRect(xCenter - zoneWidth/2, yZoneTop, zoneWidth, segHeightPx);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(xCenter - maxDiamPx/2, yZoneTop, maxDiamPx, segHeightPx);
+          
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = "10px monospace";
+          ctx.fillText(`Z${zone.id}: ${(zone.finalThick + getCorrosionAllowanceMM()).toFixed(1)}mm`, xCenter + zoneWidth/2 + 10, yZoneTop + segHeightPx/2 + 4);
+        });
+
+        if(topHeadType.value === 'dome') {
+          ctx.beginPath();
+          ctx.arc(xCenter, yStart, maxDiamPx/2, Math.PI, 0, false);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.stroke();
+        }
+        
+        ctx.fillStyle = '#a5f3fc';
+        ctx.font = "11px sans-serif";
+        ctx.fillText(`Height: ${H.toFixed(1)}m`, 20, yStart + canvasH/2);
+        ctx.fillText(`Dia: ${D.toFixed(1)}m`, xCenter - 25, yStart + canvasH + 25);
+      } else {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(140, 120, 220, 70);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.strokeRect(140, 120, 220, 70);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = "11px sans-serif";
+        ctx.fillText(`Horizontal Orientation Engaged`, 160, 150);
+        ctx.fillText(`L: ${H.toFixed(1)}m | D: ${D.toFixed(1)}m`, 160, 170);
+      }
+    }
+
+    // ---------- Pipeline Core Sync ----------
+    function refreshAll() {
+      calculateZoneThicknesses();
+      processDiagnostics();
+      
+      headFinalDisplay.innerText = `${getHeadFinal().toFixed(2)} mm`;
+      let w = computeWeight();
+      weightDisplay.innerText = `${Math.round(w).toLocaleString()} kg`;
+      costDisplay.innerText = `$${costEstimate().toLocaleString()}`;
+      
       drawVessel();
     }
-    function drawVessel(){ if(!ctx) return; let D=getDiameterM(), H=getShellHeightM(); canvas.width=500; canvas.height=260; ctx.clearRect(0,0,500,260); ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,500,260); if(tankType.value==='vertical'){ let diamPx=Math.min(90, D/3.5*90), rad=diamPx/2, heightPx=Math.min(140, H/6*140); let x=250-rad, y=60; ctx.fillStyle='#3b82f6'; ctx.fillRect(x,y,diamPx,heightPx); ctx.strokeStyle='#94a3b8'; ctx.strokeRect(x,y,diamPx,heightPx); ctx.fillStyle='#a5f3fc'; ctx.fillText(`${H.toFixed(1)}m`, x-35, y+heightPx/2); ctx.fillText(`D=${D.toFixed(2)}m`, x+rad-30, y+heightPx+18); }else{ let diamPx=Math.min(60, D/3*60), lengthPx=Math.min(200, H/6*200); let x=250-lengthPx/2, y=130-diamPx/2; ctx.fillStyle='#2d3b52'; ctx.fillRect(x,y,lengthPx,diamPx); ctx.strokeStyle='#60a5fa'; ctx.strokeRect(x,y,lengthPx,diamPx); ctx.fillStyle='#cbd5e6'; ctx.fillText(`L=${H.toFixed(2)}m`, x+lengthPx/2-35, y-8); } }
-    function initEvents(){
-      tankType.addEventListener('change',refreshAll); diameterEl.addEventListener('input',refreshAll); shellHeightEl.addEventListener('input',refreshAll);
-      fluidType.addEventListener('change',()=>{customDensityDiv.classList.toggle('hidden',fluidType.value!=='custom');refreshAll();});
-      customDensity.addEventListener('input',refreshAll); tensileStrength.addEventListener('input',refreshAll); safetySlider.addEventListener('input',()=>{safetyValSpan.innerText=parseFloat(safetySlider.value).toFixed(1);refreshAll();});
-      topHeadType.addEventListener('change',refreshAll); designPressure.addEventListener('input',refreshAll); testPressure.addEventListener('input',refreshAll);
-      operatingTemp.addEventListener('input',refreshAll); installTemp.addEventListener('input',refreshAll);
-      enableWind.addEventListener('change',refreshAll); windSpeed.addEventListener('input',refreshAll);
-      enableSeismic.addEventListener('change',refreshAll); seismicZone.addEventListener('input',refreshAll);
-      manualRequiredThick.addEventListener('input',refreshAll); corrosionAllowance.addEventListener('input',refreshAll);
-      jointEfficiency.addEventListener('input',refreshAll); externalPressure.addEventListener('input',refreshAll);
-      boltDiameter.addEventListener('input',refreshAll); boltCount.addEventListener('input',refreshAll); ndtLevel.addEventListener('input',refreshAll);
-      alpha.addEventListener('input',refreshAll); liftLoad.addEventListener('input',refreshAll); lugHoleDia.addEventListener('input',refreshAll);
-      linerType.addEventListener('change',refreshAll); fireRating.addEventListener('change',refreshAll); manwayDia.addEventListener('input',refreshAll); manwayPressure.addEventListener('input',refreshAll);
-      fatigueCycles.addEventListener('input',refreshAll); cyclicAmplitude.addEventListener('input',refreshAll);
-      addLayerBtn.addEventListener('click',()=>{layers.push({name:'New Ply',density:1650,thicknessPerPly:0.8,plies:2});renderLayers();refreshAll();});
+
+    function initEvents() {
+      const inputs = [
+        tankType, numZonesEl, diameterEl, shellHeightEl, fluidType, customDensity,
+        tensileStrength, topHeadType, designPressure, testPressure, operatingTemp,
+        installTemp, enableWind, windSpeed, enableSeismic, seismicZone, corrosionAllowance,
+        jointEfficiency, externalPressure, boltDiameter, boltCount, ndtLevel, alpha,
+        liftLoad, lugHoleDia, linerType, fireRating, manwayDia, manwayPressure,
+        fatigueCycles, cyclicAmplitude, calcStiffener, calcBolts, calcThermal, calcLug,
+        calcFatigue, calcManway
+      ];
+      
+      inputs.forEach(element => {
+        if(element) {
+          let eventType = element.tagName === 'SELECT' || element.type === 'checkbox' ? 'change' : 'input';
+          element.addEventListener(eventType, () => {
+            if (element === tankType || element === numZonesEl || element === shellHeightEl) {
+              setupZones();
+            }
+            if (element === fluidType) {
+              customDensityDiv.classList.toggle('hidden', fluidType.value !== 'custom');
+            }
+            refreshAll();
+          });
+        }
+      });
+
+      safetySlider.addEventListener('input', () => {
+        safetyValSpan.innerText = parseFloat(safetySlider.value).toFixed(1);
+        refreshAll();
+      });
+
+      addLayerBtn.addEventListener('click', () => {
+        layers.push({ name: 'Structural Ply', density: 1650, thicknessPerPly: 0.8, plies: 2 });
+        renderLayers();
+        refreshAll();
+      });
     }
-    renderLayers(); initEvents(); refreshAll();
-    document.getElementById('exportPdfBtn').addEventListener('click',()=>{let w=window.open('','_blank'); if(w){w.document.write(`<html><head><title>FRP Complete Report</title><style>body{font-family:Inter;margin:2rem}</style></head><body><h1>FRP Vessel Engineering Report</h1><p>${new Date().toLocaleString()}</p><p>Bottom final: ${bottomFinalDisplay.innerText} | Required structural: ${getRequiredStructuralThickness().toFixed(2)} mm | Laminate: ${getActualLayerThick().toFixed(2)} mm</p><p>Weight: ${weightDisplay.innerText} kg | Cost: ${costDisplay.innerText}</p><p>Thermal: ${thermalCheck()} | Fatigue: ${fatigueCheck()} | Bolts: ${boltCheck()} | Manway: ${manwayCheck()}</p></body></html>`); w.document.close(); w.print();} else alert('Allow pop-up');});
+
+    // Execution entrypoint triggers
+    setupZones();
+    renderLayers();
+    initEvents();
+    refreshAll();
+
+    // Report Compiler Document Trigger
+    document.getElementById('exportPdfBtn').addEventListener('click', () => {
+      let w = window.open('', '_blank');
+      if (w) {
+        w.document.write(`<html><head><title>FRP Evaluation Sheet</title><style>body{font-family:sans-serif;padding:30px;color:#1e293b;}h1{border-bottom:2px solid #3b82f6;}</style></head><body>`);
+        w.document.write(`<h1>FRP Vessel Scope Verification Report</h1>`);
+        w.document.write(`<p><strong>Timestamp:</strong> ${new Date().toLocaleString()}</p>`);
+        w.document.write(`<p><strong>Maximum Checked Thickness:</strong> ${bottomFinalDisplay.innerText}</p>`);
+        w.document.write(`<h3>Active Calculations Structural Status</h3>`);
+        w.document.write(`<ul>`);
+        w.document.write(`<li>Stiffener Run: ${calcStiffener.checked ? "Active" : "Bypassed"}</li>`);
+        w.document.write(`<li>Anchor Anchorage Run: ${calcBolts.checked ? "Active" : "Bypassed"}</li>`);
+        w.document.write(`<li>Fatigue Lifecycle Run: ${calcFatigue.checked ? "Active" : "Bypassed"}</li>`);
+        w.document.write(`</ul></body></html>`);
+        w.document.close();
+        w.print();
+      }
+    });
   </script>
 </body>
 </html>
